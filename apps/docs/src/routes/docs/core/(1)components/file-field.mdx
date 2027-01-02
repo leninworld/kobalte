@@ -99,7 +99,7 @@ The File Field consists of:
 
 ### HTML forms
 
-By passing name prop to FileField.HiddenInput, you can use FileField in HTML forms.
+By passing the `name` prop to `FileField`, you can use it in HTML forms. A `name` on `FileField.HiddenInput` takes precedence over it.
 
 :::preview
 
@@ -120,6 +120,7 @@ function HTMLFormExample() {
 	return (
 		<form ref={formRef} onSubmit={onSubmit}>
 			<FileField
+				name="uploaded-files"
 				multiple
 				maxFiles={5}
 				onFileAccept={data => console.log("data", data)}
@@ -131,7 +132,7 @@ function HTMLFormExample() {
 					Drop your files here...
 					<FileField.Trigger>Choose files!</FileField.Trigger>
 				</FileField.Dropzone>
-				<FileField.HiddenInput name="uploaded-files" />
+				<FileField.HiddenInput />
 				<FileField.ItemList>
 					{file => (
 						<FileField.Item>

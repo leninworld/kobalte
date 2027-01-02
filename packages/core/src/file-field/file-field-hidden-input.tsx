@@ -8,7 +8,7 @@ import { useFileFieldContext } from "./file-field-context.tsx";
 export interface FileFieldHiddenInputProps extends ComponentProps<"input"> {}
 
 export function FileFieldHiddenInput(props: FileFieldHiddenInputProps) {
-	const others = omit(props, "style", "ref", "onChange");
+	const others = omit(props, "name", "style", "ref", "onChange");
 
 	const context = useFileFieldContext();
 	const formControlContext = useFormControlContext();
@@ -30,6 +30,7 @@ export function FileFieldHiddenInput(props: FileFieldHiddenInputProps) {
 		<input
 			type="file"
 			id={context.inputId()}
+			name={props.name ?? context.name()}
 			accept={context.accept()}
 			multiple={context.multiple()}
 			ref={(el: HTMLInputElement) => {
